@@ -8,8 +8,10 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'grocerystore.kinkiniminkini.com',
+        //protocol: 'https',
+        protocol: 'http',
+        //hostname: 'grocerystore.kinkiniminkini.com',
+        hostname:'localhost/pizzaStoreCodeIgnitorBackend'
         //pathname: '/',
       },
     ],

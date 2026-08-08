@@ -25,12 +25,12 @@ export default function SearchResultGrid({productName, description, categoryName
       <div className="searchResultGrid" onClick={()=>productClicked()}>
         {productName} &nbsp;({categoryName})
         <Image
-loader={srcLoader}
+            className='productImage'
+            loader={srcLoader}
             src={`${ImageBaseURL}${imageURL}`} // Path to your image (relative to public/ or an external URL)
             alt="Description of the image"
-
-            width={50} 
-            height={50} 
+            width={100} 
+            height={100} 
         /><br/>
         <span>Price:&nbsp;{unitPrice}</span><br/>
       </div>
@@ -41,7 +41,7 @@ loader={srcLoader}
                         <button style={{flexGrow:'1'}} onClick={()=>setAppear(false)} className="modalCloseButton bg-red-500 hover:bg-red-700 text-white font-bold py-0 px-1">X</button>
                       </div>
                       <Image
-loader={srcLoader}
+                        loader={srcLoader}
                         src={`${ImageBaseURL}${imageURL}`}
                         alt={description}
                         width={250}

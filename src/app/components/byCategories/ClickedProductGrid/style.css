@@ -1,0 +1,48 @@
+.ClickedProductGrid{
+    animation: zoomIn 0.5s ease-out forwards;
+    flex-direction: row;
+    margin: 5%;
+    padding: 0.5%;
+  }
+
+  .ClickedProductGrid:hover{ /*NO SPACE before colon*/
+    border-top: 2px solid rgb(0,0,0);
+    border-left: 2px solid rgb(0,0,0);
+    border-bottom: 2px solid rgb(0,0,0);
+    border-right: 2px solid rgb(0,0,0);
+    box-shadow: 
+    rgba(0,0,0,0.4) 5px 5px,
+    rgba(0,0,0,0.3) 10px 10px,
+    rgba(0,0,0,0.2) 15px 15px;
+    transition: 0.4s;
+}
+
+.fixed{
+  animation: zoomIn 0.5s ease-out forwards;
+}
+
+.productNameHeader{
+  border-top-left-radius:5px;
+  border-bottom-left-radius:5px;
+}
+
+.modalCloseButton{
+  border-top-right-radius:5px;
+  border-bottom-right-radius:5px;
+}
+
+.qLabel{
+  border-top-left-radius:5px;
+  border-bottom-left-radius:5px;
+}
+
+.qInput{
+  border-top-right-radius:5px;
+  border-bottom-right-radius:5px;
+}
+
+.productImage{
+  border-radius: 50%;
+  border-width: 0.05rem;
+  border-color: rgb(5, 73, 36);
+}

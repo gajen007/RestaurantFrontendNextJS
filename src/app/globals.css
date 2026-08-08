@@ -118,3 +118,14 @@ select{
     opacity: 1;
   }
 }
+
+@keyframes flipHorizontal {
+  0% {
+    transform: skewY(30deg); /* Start with a scale of 0 (invisible) */
+    opacity: 0;
+  }
+  100% {
+    transform: skewY(0deg); /* End with a scale of 1 (normal size) */
+    opacity: 1;
+  }
+}

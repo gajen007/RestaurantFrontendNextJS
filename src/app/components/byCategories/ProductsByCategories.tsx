@@ -4,9 +4,9 @@ import { ApiEndPoint } from '@/app/globals/ApiEndPoint';
 import CategoryGridCustomer from './CategoryGridCustomer/CategoryGridCustomer';
 import axios from 'axios';
 
-import SearchResultGrid from "@/app/components/search/SearchResultGrid/SearchResultGrid";
+import ClickedProductGrid from "@/app/components/byCategories/ClickedProductGrid/ClickedProductGrid";
 
-export default function ProductsByCategries() {
+export default function ProductsByCategories() {
   const [categories,setCategories] = useState([]);
   const [productsOfClickedCategory,setProductsOfClickedCategory] = useState([]);
   const [clickedCategoryID,setClickedCategoryID] = useState<string>("");
@@ -82,14 +82,14 @@ interface Product {
     <div className='row'>
       {
         Array.isArray(categories) && categories.map((category:Category)=>{
-          return <CategoryGridCustomer
+          return clickedCategoryID===""?<CategoryGridCustomer
             key={category.categoryID}
             passingCategoryID={()=>getProductsOfCategoryIdWhenCategoryClicked(category.categoryID)}
             categoryID={category.categoryID}
             categoryName={category.categoryName}
             imageURL={category.imageURL}
             description={category.description}
-          />
+          />:null
         })
       }
     </div>
@@ -107,11 +107,10 @@ interface Product {
         <div className="row">
         {
             Array.isArray(productsOfClickedCategory) && productsOfClickedCategory.map((product:Product)=>{
-              return <SearchResultGrid
+              return <ClickedProductGrid
                 key={product.productID}
                 productID={product.productID}
                 productName={product.productName}
-                categoryName={product.categoryName}
                 imageURL={product.imageURL}
                 unitPrice={product.unitPrice}
                 description={product.description}

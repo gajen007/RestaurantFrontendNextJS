@@ -1,0 +1,5 @@
+.categoryGridCustomer{
+    animation: flipHorizontal 2s;
+    border-radius: 50%;
+    margin:0.5vh;
+}
