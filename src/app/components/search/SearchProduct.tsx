@@ -3,7 +3,6 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import SearchResultGrid from './SearchResultGrid/SearchResultGrid';
 import { ApiEndPoint } from '@/app/globals/ApiEndPoint';
-import { useDispatch } from 'react-redux'
 
 export default function SearchProduct() {
     const [typedText,setTypedText] = useState<string>("");
@@ -50,7 +49,7 @@ export default function SearchProduct() {
     <div className="column">
             <div className="rowReverse">
             <input className='searchInput'
-            placeholder='Search Product Here...'
+            placeholder='Search Product...'
             type="text" 
             value={typedText} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>searchProductByName(e.target.value)}/>
             </div>

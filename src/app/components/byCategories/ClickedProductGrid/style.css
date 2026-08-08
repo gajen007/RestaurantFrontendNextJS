@@ -1,15 +1,16 @@
 .ClickedProductGrid{
     animation: zoomIn 0.5s ease-out forwards;
     flex-direction: row;
-    margin: 5%;
+    margin: 3%;
     padding: 0.5%;
   }
 
   .ClickedProductGrid:hover{ /*NO SPACE before colon*/
-    border-top: 2px solid rgb(0,0,0);
-    border-left: 2px solid rgb(0,0,0);
-    border-bottom: 2px solid rgb(0,0,0);
-    border-right: 2px solid rgb(0,0,0);
+    border-top: 2px solid yellow;
+    border-left: 2px solid yellow;
+    border-bottom: 2px solid yellow;
+    border-right: 2px solid yellow;
+    border-radius: 10px;
     box-shadow: 
     rgba(0,0,0,0.4) 5px 5px,
     rgba(0,0,0,0.3) 10px 10px,

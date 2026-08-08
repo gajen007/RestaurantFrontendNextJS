@@ -3,6 +3,7 @@
     flex-direction: row;
     margin: 5%;
     padding: 0.5%;
+    border-radius: 5px;
   }
 
   .searchResultGrid:hover{ /*NO SPACE before colon*/

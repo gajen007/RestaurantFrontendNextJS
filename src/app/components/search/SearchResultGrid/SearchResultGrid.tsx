@@ -22,8 +22,8 @@ export default function SearchResultGrid({productName, description, categoryName
 
     return (
       <>
-      <div className="searchResultGrid" onClick={()=>productClicked()}>
-        {productName} &nbsp;({categoryName})
+      <div className="searchResultGrid bg-cyan-950" onClick={()=>productClicked()}>
+        <div className='row font-bold text-yellow-500'>{productName} &nbsp;({categoryName})</div>
         <Image
             className='productImage'
             loader={srcLoader}
@@ -31,11 +31,11 @@ export default function SearchResultGrid({productName, description, categoryName
             alt="Description of the image"
             width={100} 
             height={100} 
-        /><br/>
-        <span>Price:&nbsp;{unitPrice}</span><br/>
+        />
+        <div className='row text-yellow-500 font-bold'>$:&nbsp;{unitPrice}</div>
       </div>
               { appear && <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
-                  <div className="bg-white rounded-lg p-6">
+                  <div className="bg-cyan-950 border border-yellow-500 rounded-lg p-6">
                       <div className='row'>
                         <div style={{flexGrow:'11'}} className="productNameHeader bg-black text-yellow-600 font-bold pl-2">{productName}</div>
                         <button style={{flexGrow:'1'}} onClick={()=>setAppear(false)} className="modalCloseButton bg-red-500 hover:bg-red-700 text-white font-bold py-0 px-1">X</button>
@@ -49,7 +49,7 @@ export default function SearchResultGrid({productName, description, categoryName
                         className='productImage mt-2 border-black border'
                       />
                       <div className='row mt-4'>
-                        <span className="qLabel p-1">Unit Price:&nbsp;{unitPrice}</span>
+                        <span className="qLabel p-1 text-yellow-600 font-bold">Unit Price:&nbsp;$&nbsp;{unitPrice};&nbsp;<p className='text-yellow-600 font-bold'>{description}</p></span>
                       </div>
                   </div>
                 </div>

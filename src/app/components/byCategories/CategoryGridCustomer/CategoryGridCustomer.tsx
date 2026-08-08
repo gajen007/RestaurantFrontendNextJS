@@ -2,7 +2,6 @@ import Image from 'next/image';
 import { srcLoader } from '@/app/globals/ImageLoader';
 import { ImageBaseURL } from '@/app/globals/ImageBaseURL';
 import './style.css';
-import { useState } from 'react';
 
 interface CategoryGridCustomerProps {
   categoryID:string;
@@ -22,14 +21,10 @@ export default function CategoryGridCustomer({
     passingCategoryID();
   };
 
-  const [isHovered, setIsHovered] = useState(false);
-
-
   return (
       <div 
-        style={{ position: 'relative', display: 'inline-block' }}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
+        className='categoryGridCustomerOuter'
+        onClick={() => categoryClicked()}
         >
         <Image
           loader={srcLoader}
@@ -38,7 +33,6 @@ export default function CategoryGridCustomer({
           width={200}
           height={200}
           className="categoryGridCustomer"
-          onClick={() => categoryClicked()}
         />
         <div
         style={{
@@ -51,8 +45,7 @@ export default function CategoryGridCustomer({
           fontSize: '17px',
           padding: '10px',
           borderRadius: '5px',
-          opacity: isHovered ? 1 : 0,
-          transition: 'opacity 0.3s ease-in-out',
+          opacity: 1,
         }}
       >
         {categoryName}

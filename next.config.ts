@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  //basePath: '/grocerystore',
+  //basePath: '/menu',
   /*export after build*/ //only for "npm run build" ! remove this line when "npm run dev"
   //output: 'export',
   /* config options here */
@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
       {
         //protocol: 'https',
         protocol: 'http',
-        //hostname: 'grocerystore.kinkiniminkini.com',
+        //hostname: 'menu.kinkiniminkini.com',
         hostname:'localhost/pizzaStoreCodeIgnitorBackend'
         //pathname: '/',
       },

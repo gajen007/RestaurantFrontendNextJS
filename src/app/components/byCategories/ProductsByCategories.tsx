@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import { ApiEndPoint } from '@/app/globals/ApiEndPoint';
 import CategoryGridCustomer from './CategoryGridCustomer/CategoryGridCustomer';
 import axios from 'axios';
-
 import ClickedProductGrid from "@/app/components/byCategories/ClickedProductGrid/ClickedProductGrid";
+import './style.css'
 
 export default function ProductsByCategories() {
   const [categories,setCategories] = useState([]);
@@ -79,7 +79,7 @@ interface Product {
 
   return (
     <div className="column">
-    <div className='row'>
+    <div className='categoriesContainer'>
       {
         Array.isArray(categories) && categories.map((category:Category)=>{
           return clickedCategoryID===""?<CategoryGridCustomer
@@ -95,7 +95,7 @@ interface Product {
     </div>
     {
       clickedCategoryID!==""?
-      <div className="column" style={{margin:'1%',borderWidth:'1px',borderColor:'black',borderRadius:5}}>
+      <div className="column" style={{margin:'1%',borderWidth:'1px',borderColor:'white',borderRadius:5}}>
           <div className="rowReverse">
             <button
             style={{margin:'1%'}}
