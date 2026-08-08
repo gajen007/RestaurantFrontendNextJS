@@ -24,16 +24,17 @@ body {
 input{
   padding: 0.5%;
   border-width: 0.05rem;
-  border-color: maroon;
+  border-color: black;
   background-color: white;
-  color: maroon;
+  color: black;
 }
 
 label{
   padding: 0.25%;
-  background-color: rgb(87, 6, 141);
+  margin-left: 0.5%;
+  background-color:#0a0a0a;
   color: yellow;
-  font-size: small;
+  font-size: medium;
 }
 
 .orderStatusSpan{
@@ -44,20 +45,20 @@ label{
 select{
   padding: 1%;
   border-width: 0.05rem;
-  border-color: maroon;
-  background-color: blue;
-  color: yellow;
+  border-color: black;
+  background-color: black;
+  color: #D9770F;
 }
 
 .submitButton{
-  background-color: maroon;
-  color: yellow;
+  background-color: black;
+  color: #D9770F;
   padding: 0.5%;
 }
 
 .link{
-  background-color: blue;
-  color: yellow;
+  background-color: black;
+  color: #D9770F;
   padding: 1%;
 }
 
@@ -67,29 +68,26 @@ select{
   margin: 0.5%;
   padding: 1%;
   border-width: 0.05rem;
-  border-color: blue;
+  border-color: black;
 }
 
 .row{
-  margin: 1%;
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
 }
 
 .rowReverse{
-  margin: 1%;
   display: flex;
   flex-direction: row-reverse;
 }
 
 .column{
-  margin: 1%;
   display: flex;
   flex-direction: column;
 }
 
 .columnReverse{
-  margin: 1%;
   display: flex;
   flex-direction: column-reverse;
 }
@@ -100,11 +98,23 @@ select{
   flex-direction: row;
 }
 
-.searchResultGrid{
-  display: block;
-  flex-direction: row;
-  margin: 5%;
-  padding: 1%;
-  border-width: 0.05rem;
-  border-color: blue;
+.searchInput{
+  margin-top:1%;
+  margin-right:1%;
+  border-radius: 5px;
+  border-color: #0a0a0a;
+  width:50%;
+  height:auto;
+  font-size: medium;
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(0); /* Start with a scale of 0 (invisible) */
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1); /* End with a scale of 1 (normal size) */
+    opacity: 1;
+  }
 }

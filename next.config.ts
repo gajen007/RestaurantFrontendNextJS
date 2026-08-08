@@ -1,12 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  images: {
-    domains: [
-      'localhost',
-    ],
+  //basePath: '/grocerystore',
+  /*export after build*/ //only for "npm run build" ! remove this line when "npm run dev"
+  //output: 'export',
+  /*
+  eslint: {
+    // Warning: Dangerously allow production builds to successfully complete even if your project has ESLint errors.
+    ignoreDuringBuilds: true,
   },
+  */
 };
 
 export default nextConfig;
