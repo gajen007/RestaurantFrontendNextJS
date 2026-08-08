@@ -5,8 +5,8 @@ import axios from "axios";
 import { useRouter, useSearchParams } from 'next/navigation'; //Server Components do not use the useParams hook.
 import Image from 'next/image';
 import { srcLoader } from '@/app/globals/ImageLoader';
-import { ImageBaseURL } from '@/app/globals/ImageBaseURL';
-import ProductGrid from "@/app/pages/ManageProducts/ProductGrid";
+
+import ProductGrid from "@/app/pages/Products/ProductGrid";
 
 const ToBeSuspended = ()=>{
 
@@ -59,6 +59,7 @@ interface SingleCategoryRes {
 
     interface Product {
       productID:string;
+      databaseId:number;
       productName:string;
       unitPrice:string;
       imageURL:string;
@@ -68,6 +69,17 @@ interface SingleCategoryRes {
     }
 
   const getProductsOfCategory = async ()=>{
+/*
+query GetProductsByCategory($category: String) {
+  products(where: { category: $category }) {
+    nodes {
+      name
+      price
+    }
+  }
+}
+*/
+
       try {
           await axios.get<Product[]>(ApiEndPoint + 'product/getProductsOfCategory?categoryID='+categoryID).then((res) => {
               setProductsOfThisCategory(res.data)
@@ -145,7 +157,7 @@ return <><div className="row mt-4"><label>{productsCount}&nbsp;Product(s)</label
 <div className="column mt-4 ml-4">
     <Image
 loader={srcLoader}
-        src={`${ImageBaseURL}${imageURL}`} // Path to your image (relative to public/ or an external URL)
+        src={imageURL} // Path to your image (relative to public/ or an external URL)
         alt="Description of the image"
         width={250} // Required: Width of the image
         height={100} // Required: Height of the image

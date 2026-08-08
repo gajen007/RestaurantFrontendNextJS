@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { srcLoader } from '@/app/globals/ImageLoader';
-import { ImageBaseURL } from '@/app/globals/ImageBaseURL';
+
 
 const ToBeSuspended = ()=>{
 
@@ -36,6 +36,7 @@ const ToBeSuspended = ()=>{
 
   interface Product {
     productID:string;
+    databaseId:number;
     productName:string;
     unitPrice:string;
     imageURL:string;
@@ -185,7 +186,7 @@ const ToBeSuspended = ()=>{
         <div className="column mt-4 ml-4">
             <Image
 loader={srcLoader}
-                src={`${ImageBaseURL}${imageURL}`} // Path to your image (relative to public/ or an external URL)
+                src={imageURL} // Path to your image (relative to public/ or an external URL)
                 alt="Description of the image"
 
                 width={250} // Required: Width of the image

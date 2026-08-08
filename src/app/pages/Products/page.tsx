@@ -12,6 +12,26 @@ export default function Page() {
   const [products,setProducts] = useState([]);
   
   const getAllProducts = async ()=>{
+    /*
+    query GetProducts {
+      products {
+        nodes {
+          id
+          name
+          #Categories
+          ... on Product {
+            productCategories{
+              nodes {
+          		name
+        			}
+            }
+      		}
+          ... on VariableProduct { price }
+          ... on SimpleProduct { price }
+        }
+      }
+    }
+    */
     try {
         await axios.get(ApiEndPoint + 'product/getAllProducts').then((res) => {
           setProducts(res.data);
@@ -36,6 +56,7 @@ export default function Page() {
 
     interface Product {
       productID:string;
+      databaseId:number;
       productName:string;
       unitPrice:string;
       imageURL:string;
