@@ -1,17 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  //basePath: '/menu',
+  //basePath: '/grocerystore',
   /*export after build*/ //only for "npm run build" ! remove this line when "npm run dev"
   //output: 'export',
   /* config options here */
   images: {
     remotePatterns: [
       {
-        //protocol: 'https',
-        protocol: 'http',
-        //hostname: 'menu.kinkiniminkini.com',
-        hostname:'localhost/pizzaStoreCodeIgnitorBackend'
+        protocol: 'https',
+        hostname: 'grocerystore.kinkiniminkini.com',
         //pathname: '/',
       },
     ],

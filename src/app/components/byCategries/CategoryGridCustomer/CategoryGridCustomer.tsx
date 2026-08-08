@@ -22,34 +22,17 @@ export default function CategoryGridCustomer({
   };
 
   return (
-      <div 
-        className='categoryGridCustomerOuter'
-        onClick={() => categoryClicked()}
-        >
+    <div className="categoryGridCustomer" onClick={() => categoryClicked()}>
+      <div className="column">
+        <div className="row">{categoryName}</div>
         <Image
-          loader={srcLoader}
+loader={srcLoader}
           src={`${ImageBaseURL}${imageURL}`}
           alt={description}
-          width={200}
-          height={200}
-          className="categoryGridCustomer"
+          width={100}
+          height={100}
         />
-        <div
-        style={{
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          backgroundColor: 'rgba(0, 0, 0, 0.7)',
-          color: 'white',
-          fontSize: '17px',
-          padding: '10px',
-          borderRadius: '5px',
-          opacity: 1,
-        }}
-      >
-        {categoryName}
       </div>
-        </div>
+    </div>
   );
 }

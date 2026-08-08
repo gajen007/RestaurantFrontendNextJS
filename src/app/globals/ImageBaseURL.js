@@ -1,2 +1,2 @@
-export const ImageBaseURL = 'https://menu.kinkiniminkini.com/';
-//export const ImageBaseURL = 'http://localhost/pizzaStoreCodeIgnitorBackend/';
+//export const ImageBaseURL = 'https://grocerystore.kinkiniminkini.com/';
+export const ImageBaseURL = 'http://localhost/pizzaStoreCodeIgnitorBackend/';

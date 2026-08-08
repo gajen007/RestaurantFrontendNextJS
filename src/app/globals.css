@@ -3,26 +3,26 @@
 @tailwind utilities;
 
 :root {
-  /*--background: #ffffff;*/
+  --background: #ffffff;
   --foreground: #171717;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /*--background: #ededed;*/
+    --background: #ededed;
     --foreground: #0a0a0a;
   }
 }
 
 body {
   color: var(--foreground);
-  /*background: var(--background);*/
-  background-image: url('images/bg.jpg');
+  background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
   font-size: small;
 }
 
 input{
+  padding: 0.5%;
   border-width: 0.05rem;
   border-color: black;
   background-color: white;
@@ -67,8 +67,8 @@ select{
   flex-direction: column;
   margin: 0.5%;
   padding: 1%;
-  border-width: 0.1rem;
-  border-color: #BA8E23;
+  border-width: 0.05rem;
+  border-color: black;
 }
 
 .row{
@@ -96,26 +96,16 @@ select{
   margin:2.5%;
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap;
 }
 
 .searchInput{
-  position:relative;
   margin-top:1%;
   margin-right:1%;
   border-radius: 5px;
-  border-color:teal;
-  background-color:darkkhaki;
+  border-color: #0a0a0a;
   width:50%;
   height:auto;
-  font-size:20px;
-  font-style: italic;
-  color: black;
-}
-
-.searchInput::placeholder {
-  color:indigo;
-  opacity: 1; /* Firefox */
+  font-size: medium;
 }
 
 @keyframes zoomIn {
@@ -125,17 +115,6 @@ select{
   }
   100% {
     transform: scale(1); /* End with a scale of 1 (normal size) */
-    opacity: 1;
-  }
-}
-
-@keyframes flipHorizontal {
-  0% {
-    transform: skewY(30deg); /* Start with a scale of 0 (invisible) */
-    opacity: 0;
-  }
-  100% {
-    transform: skewY(0deg); /* End with a scale of 1 (normal size) */
     opacity: 1;
   }
 }

@@ -18,17 +18,17 @@ export default function CategoryGrid({categoryID,categoryName,imageURL,descripti
   };
 
     return (
-      <div className="card rounded-xl bg-lime-950" onClick={()=>toSingleCategory(categoryID)} >
+      <div className="card rounded-xl" onClick={()=>toSingleCategory(categoryID)} >
         <div className='column'>
-        <div className='row text-yellow-400 font-bold'>{categoryName}</div>
+        <div className='row'>{categoryName}</div>
         <Image
-            loader={srcLoader}
+loader={srcLoader}
             src={`${ImageBaseURL}${imageURL}`} // Path to your image (relative to public/ or an external URL)
-            alt={description}
+            alt="Description of the image"
             width={50} 
-            height={50}
-            style={{borderRadius:"50%"}}
-        />
+            height={50} 
+        /><br/>
+        <div className='row'>{description}</div>
         </div>
       </div>
     );
