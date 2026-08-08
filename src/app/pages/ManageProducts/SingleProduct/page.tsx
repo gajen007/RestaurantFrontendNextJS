@@ -9,9 +9,12 @@ import { srcLoader } from '@/app/globals/ImageLoader';
 import { ImageBaseURL } from '@/app/globals/ImageBaseURL';
 
 const ToBeSuspended = ()=>{
+
   const router = useRouter();
   const searchParams = useSearchParams();
+  const someValue: string | null = searchParams.get('productID');
   const [productID,setProductID]  = useState<string>("");
+  if(someValue!==null){setProductID(someValue)};
   const [productName,setProductName] = useState<string>("");
   const [categoryID,setCategoryID] = useState<string>("");
   const [categories,setCategories] = useState([]);
@@ -134,19 +137,10 @@ const ToBeSuspended = ()=>{
         
   };
 
-  useEffect(() => {
-    const someValue: string | null = searchParams.get('productID');
-    if (someValue !== null) {
-        setProductID(someValue);
-    }
-}, [searchParams]); // Add searchParams as a dependency
-
-useEffect(() => {
-  if (productID) {
+  useEffect(()=>{
       getSingleProductOnly();
-  }
-  getAllCategories();
-}, [productID]); //add productID as a dependency.
+      getAllCategories();
+  },[]);
 
   interface Category {
       categoryID:string;
@@ -194,8 +188,8 @@ loader={srcLoader}
                 src={`${ImageBaseURL}${imageURL}`} // Path to your image (relative to public/ or an external URL)
                 alt="Description of the image"
 
-                width={250} 
-                height={100} 
+                width={250} // Required: Width of the image
+                height={100} // Required: Height of the image
             />
             {
                 editMode ? <div className="row mt-4">

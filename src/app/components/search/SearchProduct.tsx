@@ -56,7 +56,7 @@ export default function SearchProduct() {
     };
 
     useEffect(()=>{
-         //runs twice; WHY ?
+        //Authenticate(); //runs twice; WHY ?
         },[]);
 
         interface Product {

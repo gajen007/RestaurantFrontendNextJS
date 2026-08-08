@@ -38,7 +38,7 @@ interface Order {
   };
 
   useEffect(()=>{
-     //runs twice; WHY ?
+    //Authenticate(); //runs twice; WHY ?
     getOrders();
     },[]);
 interface Order{

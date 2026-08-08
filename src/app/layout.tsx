@@ -3,10 +3,9 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 //import Menu from "./components/Menu";
-import MenuContainer from "@/app/components/MenuContainer";
+import ResponsiveMenu from "./components/ResponsiveMenu/ResponsiveMenu";
 import { Provider } from 'react-redux';
 import { store } from './redux/store'
-
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,12 +29,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
   return (
     <Provider store={store}><html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      ><MenuContainer/>{children}
+      ><ResponsiveMenu/>
+        {children}
       </body>
     </html></Provider>
   );

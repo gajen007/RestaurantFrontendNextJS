@@ -29,8 +29,8 @@ loader={srcLoader}
             src={`${ImageBaseURL}${imageURL}`} // Path to your image (relative to public/ or an external URL)
             alt="Description of the image"
 
-            width={50} 
-            height={50} 
+            width={50} // Required: Width of the image
+            height={50} // Required: Height of the image
         />
           </div>
           <div className='row'>Price:&nbsp;{unitPrice}</div>

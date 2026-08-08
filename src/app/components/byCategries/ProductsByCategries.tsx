@@ -80,7 +80,7 @@ export default function ProductsByCategries() {
   };
 
 useEffect(()=>{
-     //runs twice; WHY ?
+    //Authenticate(); //runs twice; WHY ?
     getAllCategories();
     },[]);
 

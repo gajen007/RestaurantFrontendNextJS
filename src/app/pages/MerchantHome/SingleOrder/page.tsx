@@ -12,7 +12,9 @@ import { faUserCircle, faDollarSign, faEnvelope, faPhone, faAt } from '@fortawes
 const ToBeSuspended = ()=>{
 
     const searchParams = useSearchParams();
+    const someValue: string | null = searchParams.get('orderID');
     const [orderID,setOrderID]  = useState<string>("");
+    if(someValue!==null){setOrderID(someValue)};
     const [customerName,setCustomerName] = useState<string>("");
     const [customerPhone,setCustomerPhone] = useState<string>("");
     const [customerAddress,setCustomerAddress] = useState<string>("");
@@ -36,9 +38,9 @@ const ToBeSuspended = ()=>{
         listedProducts: [];
       }
 
-    const getSingleOrder = async (oID:string)=>{
+    const getSingleOrder = async ()=>{
         try {
-            await axios.get<Order>(ApiEndPoint + 'order/getSingleOrder?orderID='+oID).then((res) => {
+            await axios.get<Order>(ApiEndPoint + 'order/getSingleOrder?orderID='+orderID).then((res) => {
                 const arrived = res.data;
                 setCustomerName(arrived.customerName);
                 setCustomerPhone(arrived.customerPhone);
@@ -128,20 +130,10 @@ const ToBeSuspended = ()=>{
             break;
         }
       };
-
+            
     useEffect(()=>{
-        const someValue: string | null = searchParams.get('orderID');
-        if (someValue !== null) {
-            setOrderID(someValue);
-        }
-      },[searchParams]);
-
-      useEffect(() => {
-        const someValue: string | null = searchParams.get('orderID');
-        if (someValue !== null) {
-            getSingleOrder(someValue);
-        }
-      }, [searchParams]);
+        getSingleOrder();
+    },[]);
 
     interface Product {
         productID:string;

@@ -1,7 +1,7 @@
 'use client'
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import { ApiEndPoint } from '@/app/globals/ApiEndPoint';
-
+//import { Authenticate } from '@/app/globals/Authenticate';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 
@@ -89,7 +89,7 @@ export default function Page() {
 
 
   useEffect(()=>{
-     //runs twice; WHY ?
+    //Authenticate(); //runs twice; WHY ?
     getAllCategories();
     },[]);
 
