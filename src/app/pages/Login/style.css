@@ -1,0 +1,14 @@
+.loginCard{
+    position: relative;
+    top: 15%;
+    left: 20%;
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    margin: 0.5%;
+    padding: 1%;
+    border-radius: 5px;
+    border-width: 0.05rem;
+    border-color: #0a0a0a;
+    z-index:40;
+}
