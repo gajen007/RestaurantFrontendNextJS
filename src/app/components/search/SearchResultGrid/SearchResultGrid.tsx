@@ -2,13 +2,9 @@ import Image from 'next/image';
 import { srcLoader } from '@/app/globals/ImageLoader';
 import { ImageBaseURL } from '@/app/globals/ImageBaseURL';
 import { useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCartShopping } from '@fortawesome/free-solid-svg-icons';
 import './style.css'
 
 interface SearchResultGridProps {
-  passingID: ()=> void;
-  passingCount: (count: number)=> void;
   productID: string;
   productName: string;
   description: string;
@@ -18,17 +14,10 @@ interface SearchResultGridProps {
   
 }
 
-export default function SearchResultGrid({productID, productName, description, categoryName, imageURL, unitPrice, passingID, passingCount}:SearchResultGridProps) {
+export default function SearchResultGrid({productName, description, categoryName, imageURL, unitPrice }:SearchResultGridProps) {
     const [appear,setAppear] = useState(false);
-    const [chosenCount,setChosenCount] = useState(0);
     const productClicked = ()=>{
-      passingID();
       setAppear(true);
-    };
-
-    const choose = () => {
-      passingCount(chosenCount);
-      setAppear(false);
     };
 
     return (
@@ -60,13 +49,7 @@ loader={srcLoader}
                         className='productImage mt-2 border-black border'
                       />
                       <div className='row mt-4'>
-                        <label className="qLabel p-1" htmlFor={`q_${productID}`}>Quantity</label>
-                        <input className="qInput p-1" type="number" min="1" max="10"  value={chosenCount} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setChosenCount(parseInt(e.target.value))}></input>
-                      </div>
-                      <div className='row'>
-                        <button onClick={choose} className="mt-4 bg-green-500 hover:bg-green-700 text-white font-bold py-1 px-2 rounded w-full">
-                          Add to&nbsp;<FontAwesomeIcon icon={faCartShopping} />
-                        </button>
+                        <span className="qLabel p-1">Unit Price:&nbsp;{unitPrice}</span>
                       </div>
                   </div>
                 </div>

@@ -4,32 +4,10 @@ import { useEffect, useState } from 'react';
 import SearchResultGrid from './SearchResultGrid/SearchResultGrid';
 import { ApiEndPoint } from '@/app/globals/ApiEndPoint';
 import { useDispatch } from 'react-redux'
-import { addToCart } from '@/app/redux/cartSlice';
 
 export default function SearchProduct() {
-    const dispatch = useDispatch();
     const [typedText,setTypedText] = useState<string>("");
     const [results,setResults] = useState([]);
-    const [clickedProductID,setClickedProductID] = useState<string>("");
-    const [clickedProductName,setClickedProductName] = useState<string>("");
-    const [clickedProductPrice,setClickedProductPrice] = useState<string>("");
-    const [clickedProductImageURL,setClickedProducImageURL] = useState<string>("");
-
-    const getProductIdWhenClicked = (productID:string,productName:string,productPrice:string,imageURL:string)=>{
-      setClickedProductID(productID);
-      setClickedProductName(productName);
-      setClickedProductPrice(productPrice);
-      setClickedProducImageURL(imageURL);
-    };
-
-    const getDataFromClickedProduct = (count:number)=>{
-      dispatch(addToCart({
-        itemID:parseInt(clickedProductID),
-        itemName:clickedProductName,
-        itemValue:parseFloat(clickedProductPrice),
-        itemImage:clickedProductImageURL,
-        itemCount:count}));
-    };
 
     const searchProductByName = async (typed:string)=>{
         if (typed!=="") {
@@ -80,8 +58,6 @@ export default function SearchProduct() {
     {
             Array.isArray(results) && results.map((product:Product)=>{
               return <SearchResultGrid
-                passingID={()=>getProductIdWhenClicked(product.productID,product.productName,product.unitPrice,product.imageURL)}
-                passingCount={getDataFromClickedProduct}
                 key={product.productID}
                 productID={product.productID}
                 productName={product.productName}
