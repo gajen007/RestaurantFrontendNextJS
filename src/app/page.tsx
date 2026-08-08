@@ -1,13 +1,13 @@
 'use client'
 import SearchProduct from "./components/search/SearchProduct";
-import ProductsByCategries from "./components/byCategries/ProductsByCategries";
+import ProductsByCategories from "./components/byCategories/ProductsByCategories";
 
 export default function Home() {
 
   return (
     <div className="rows">
       <SearchProduct/>
-      <ProductsByCategries/>
+      <ProductsByCategories/>
     </div>
   );
 }

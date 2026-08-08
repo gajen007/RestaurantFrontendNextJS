@@ -9,7 +9,6 @@ import { ImageBaseURL } from '@/app/globals/ImageBaseURL';
 import ProductGrid from "@/app/pages/ManageProducts/ProductGrid";
 
 const ToBeSuspended = ()=>{
-
   const router = useRouter();
   const searchParams = useSearchParams();
   const [categoryID,setCategoryID]  = useState<string | null>();
@@ -36,9 +35,9 @@ interface SingleCategoryRes {
   description:string;
   productsCount:string;
 }
-  const getSingleCategory = async ()=>{
+  const getSingleCategory = async (cID:string)=>{
       try {
-          await axios.get<SingleCategoryRes>(ApiEndPoint + 'product/getSingleCategory?categoryID='+categoryID).then((res) => {
+          await axios.get<SingleCategoryRes>(ApiEndPoint + 'product/getSingleCategory?categoryID='+cID).then((res) => {
               const arrived = res.data;
               setCategoryName(arrived.categoryName);
               setImageURL(arrived.imageURL);
@@ -67,9 +66,9 @@ interface SingleCategoryRes {
       measuredBy:string;
     }
 
-  const getProductsOfCategory = async ()=>{
+  const getProductsOfCategory = async (cID:string)=>{
       try {
-          await axios.get<Product[]>(ApiEndPoint + 'product/getProductsOfCategory?categoryID='+categoryID).then((res) => {
+          await axios.get<Product[]>(ApiEndPoint + 'product/getProductsOfCategory?categoryID='+cID).then((res) => {
               setProductsOfThisCategory(res.data)
           });
   
@@ -127,11 +126,26 @@ interface SingleCategoryRes {
       }
   };
 
+  useEffect(()=>{
+    const someValue: string | null = searchParams.get('categoryID');
+    if (someValue !== null) {
+      setCategoryID(someValue);
+    }
+  },[searchParams]);
+
   useEffect(() => {
-      setCategoryID(searchParams.get('categoryID'));
-      getSingleCategory();
-      getProductsOfCategory();
-  }, []); // Run this effect when categoryID changes
+    const someValue: string | null = searchParams.get('categoryID');
+    if (someValue !== null) {
+      getSingleCategory(someValue);
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
+    const someValue: string | null = searchParams.get('categoryID');
+    if (someValue !== null) {
+      getProductsOfCategory(someValue);
+    }
+  }, [searchParams]);
 
 return <><div className="row mt-4"><label>{productsCount}&nbsp;Product(s)</label></div>
 <div className="row mt-4">

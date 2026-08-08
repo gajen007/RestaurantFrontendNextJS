@@ -9,12 +9,9 @@ import { srcLoader } from '@/app/globals/ImageLoader';
 import { ImageBaseURL } from '@/app/globals/ImageBaseURL';
 
 const ToBeSuspended = ()=>{
-
   const router = useRouter();
   const searchParams = useSearchParams();
-  const someValue: string | null = searchParams.get('productID');
   const [productID,setProductID]  = useState<string>("");
-  if(someValue!==null){setProductID(someValue)};
   const [productName,setProductName] = useState<string>("");
   const [categoryID,setCategoryID] = useState<string>("");
   const [categories,setCategories] = useState([]);
@@ -137,10 +134,19 @@ const ToBeSuspended = ()=>{
         
   };
 
-  useEffect(()=>{
+  useEffect(() => {
+    const someValue: string | null = searchParams.get('productID');
+    if (someValue !== null) {
+        setProductID(someValue);
+    }
+}, [searchParams]); // Add searchParams as a dependency
+
+useEffect(() => {
+  if (productID) {
       getSingleProductOnly();
-      getAllCategories();
-  },[]);
+  }
+  getAllCategories();
+}, [productID]); //add productID as a dependency.
 
   interface Category {
       categoryID:string;
