@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { srcLoader } from '@/app/globals/ImageLoader';
-
+import { ImageBaseURL } from '@/app/globals/ImageBaseURL';
 import { useRouter } from 'next/navigation';
 
 interface ProductGridProps {
@@ -16,7 +16,7 @@ interface ProductGridProps {
 export default function ProductGrid({productID, productName, categoryName, imageURL, unitPrice, measuredBy}:ProductGridProps) {
   const router = useRouter();
   const toSingleProduct = (pId:string)=>{
-    router.push(`/pages/Products/SingleProduct?productID=${pId}`);
+    router.push(`/pages/ManageProducts/SingleProduct?productID=${pId}`);
   };
     return (
       <div className="card rounded-xl" onClick={()=>toSingleProduct(productID)}>
@@ -26,11 +26,11 @@ export default function ProductGrid({productID, productName, categoryName, image
           <div className='row'>
           <Image
 loader={srcLoader}
-            src={imageURL} // Path to your image (relative to public/ or an external URL)
+            src={`${ImageBaseURL}${imageURL}`} // Path to your image (relative to public/ or an external URL)
             alt="Description of the image"
 
-            width={50} // Required: Width of the image
-            height={50} // Required: Height of the image
+            width={50} 
+            height={50} 
         />
           </div>
           <div className='row'>Price:&nbsp;{unitPrice}</div>

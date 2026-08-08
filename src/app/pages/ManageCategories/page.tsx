@@ -26,7 +26,7 @@ export default function Page() {
   };
 
 useEffect(()=>{
-    //Authenticate(); //runs twice; WHY ?
+     //runs twice; WHY ?
     getAllCategories();
     },[]);
 

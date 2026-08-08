@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { srcLoader } from '@/app/globals/ImageLoader';
+import { ImageBaseURL } from '@/app/globals/ImageBaseURL';
 import './style.css';
 
 interface CategoryGridCustomerProps {
@@ -25,8 +26,8 @@ export default function CategoryGridCustomer({
       <div className="column">
         <div className="row">{categoryName}</div>
         <Image
-          loader={srcLoader}
-          src={imageURL}
+loader={srcLoader}
+          src={`${ImageBaseURL}${imageURL}`}
           alt={description}
           width={100}
           height={100}

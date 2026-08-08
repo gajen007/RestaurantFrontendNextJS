@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import { srcLoader } from '@/app/globals/ImageLoader';
-
+import { ImageBaseURL } from '@/app/globals/ImageBaseURL';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash } from '@fortawesome/free-solid-svg-icons';
 
 interface CartItemProps{
     passingCartItemID: ()=>void;
-    key:string;
+    itemID:number;
     itemImage:string;
     itemName:string;
     itemValue:number;
@@ -22,7 +22,7 @@ export default function CartItem({itemImage,itemName,itemValue,itemCount,passing
         <div className='column' style={{marginLeft:'1%'}}>
             <Image
 loader={srcLoader}
-                src={itemImage}
+                src={`${ImageBaseURL}${itemImage}`}
                 alt='added Product'
                 width={50}
                 height={50}
