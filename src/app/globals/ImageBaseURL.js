@@ -1,0 +1,1 @@
+export const ImageBaseURL = 'http://localhost/restaurant/';

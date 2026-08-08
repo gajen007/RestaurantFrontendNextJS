@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ededed;
+    --foreground: #0a0a0a;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: small;
+}
+
+input{
+  padding: 0.5%;
+  border-width: 0.05rem;
+  border-color: maroon;
+  background-color: white;
+  color: maroon;
+}
+
+label{
+  padding: 0.25%;
+  background-color: rgb(87, 6, 141);
+  color: yellow;
+  font-size: small;
+}
+
+.orderStatusSpan{
+  padding: 0.25%;
+  font-size: small;
+}
+
+select{
+  padding: 1%;
+  border-width: 0.05rem;
+  border-color: maroon;
+  background-color: blue;
+  color: yellow;
+}
+
+.submitButton{
+  background-color: maroon;
+  color: yellow;
+  padding: 0.5%;
+}
+
+.link{
+  background-color: blue;
+  color: yellow;
+  padding: 1%;
+}
+
+.card{
+  display: flex;
+  flex-direction: column;
+  margin: 0.5%;
+  padding: 1%;
+  border-width: 0.05rem;
+  border-color: blue;
+}
+
+.row{
+  margin: 1%;
+  display: flex;
+  flex-direction: row;
+}
+
+.rowReverse{
+  margin: 1%;
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.column{
+  margin: 1%;
+  display: flex;
+  flex-direction: column;
+}
+
+.columnReverse{
+  margin: 1%;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.gridContainer{
+  margin:2.5%;
+  display: flex;
+  flex-direction: row;
+}
+
+.searchResultGrid{
+  display: block;
+  flex-direction: row;
+  margin: 5%;
+  padding: 1%;
+  border-width: 0.05rem;
+  border-color: blue;
+}

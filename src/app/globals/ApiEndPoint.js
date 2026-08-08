@@ -1,0 +1,1 @@
+export const ApiEndPoint = 'http://localhost/restaurant/index.php/';
